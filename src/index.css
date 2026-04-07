@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 270 30% 98%;
+    --foreground: 260 25% 15%;
+
+    --card: 270 40% 99%;
+    --card-foreground: 260 25% 15%;
+
+    --popover: 270 40% 99%;
+    --popover-foreground: 260 25% 15%;
+
+    --primary: 262 60% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 280 40% 94%;
+    --secondary-foreground: 260 25% 20%;
+
+    --muted: 270 25% 95%;
+    --muted-foreground: 260 10% 50%;
+
+    --accent: 320 50% 90%;
+    --accent-foreground: 320 40% 30%;
+
+    --destructive: 0 65% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 270 20% 90%;
+    --input: 270 20% 90%;
+    --ring: 262 60% 62%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 270 30% 97%;
+    --sidebar-foreground: 260 25% 15%;
+    --sidebar-primary: 262 60% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 280 40% 94%;
+    --sidebar-accent-foreground: 260 25% 20%;
+    --sidebar-border: 270 20% 90%;
+    --sidebar-ring: 262 60% 62%;
+
+    /* Custom tokens */
+    --lavender: 262 60% 62%;
+    --lavender-light: 262 60% 92%;
+    --pink: 330 60% 70%;
+    --pink-light: 330 60% 94%;
+    --peach: 20 70% 90%;
+    --mint: 160 40% 88%;
+    --sky: 210 60% 90%;
+    --energy-high: 150 50% 50%;
+    --energy-mid: 45 80% 60%;
+    --energy-low: 0 60% 55%;
+    --gradient-hero: linear-gradient(135deg, hsl(262, 60%, 92%) 0%, hsl(330, 60%, 94%) 50%, hsl(20, 70%, 90%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(270, 40%, 99%) 0%, hsl(280, 40%, 97%) 100%);
+    --shadow-soft: 0 4px 24px -4px hsl(262 60% 62% / 0.08);
+    --shadow-card: 0 2px 12px -2px hsl(262 60% 62% / 0.06);
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, sans-serif;
+  }
+
+  .dark {
+    --background: 260 25% 8%;
+    --foreground: 270 20% 92%;
+    --card: 260 25% 11%;
+    --card-foreground: 270 20% 92%;
+    --popover: 260 25% 11%;
+    --popover-foreground: 270 20% 92%;
+    --primary: 262 60% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 260 20% 18%;
+    --secondary-foreground: 270 20% 90%;
+    --muted: 260 15% 18%;
+    --muted-foreground: 270 10% 55%;
+    --accent: 320 30% 25%;
+    --accent-foreground: 320 40% 85%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 15% 20%;
+    --input: 260 15% 20%;
+    --ring: 262 60% 65%;
+    --sidebar-background: 260 25% 10%;
+    --sidebar-foreground: 270 20% 92%;
+    --sidebar-primary: 262 60% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 260 20% 18%;
+    --sidebar-accent-foreground: 270 20% 90%;
+    --sidebar-border: 260 15% 20%;
+    --sidebar-ring: 262 60% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl;
+    box-shadow: var(--shadow-card);
+  }
+
+  .gradient-bg {
+    background: var(--gradient-hero);
+  }
+
+  .nav-item {
+    @apply flex flex-col items-center gap-1 px-3 py-2 rounded-xl text-muted-foreground transition-all duration-200;
+  }
+
+  .nav-item.active {
+    @apply text-primary bg-secondary;
+  }
+
+  .stat-card {
+    @apply glass-card p-4 flex flex-col gap-1;
+  }
+
+  .energy-bar {
+    @apply h-2 rounded-full bg-secondary overflow-hidden;
+  }
+}
